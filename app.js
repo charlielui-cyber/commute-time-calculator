@@ -10,17 +10,17 @@ const fmtMinutes = (mins) => {
 
 const fmtHours = (mins) => `${(mins / 60).toFixed(1)} h`;
 
-const computeRouteTotals = (route) => {
-  const oneWay = route.legs.reduce((sum, l) => sum + l.minutes, 0);
-  return { oneWay, roundTrip: oneWay * 2 };
-};
+const legRoundTrip = (leg) => leg.am + leg.pm;
+
+const computeRouteRoundTrip = (route) =>
+  route.legs.reduce((sum, l) => sum + legRoundTrip(l), 0);
 
 const renderRouteCards = (routes, fastestId) => {
   const container = document.getElementById("routes");
   container.innerHTML = "";
 
   routes.forEach((route) => {
-    const { oneWay, roundTrip } = computeRouteTotals(route);
+    const roundTrip = computeRouteRoundTrip(route);
     const isFastest = route.id === fastestId;
 
     const card = document.createElement("article");
@@ -43,14 +43,13 @@ const renderRouteCards = (routes, fastestId) => {
                   <span class="leg__route">${leg.from} → ${leg.to}</span>
                   <span class="leg__mode">${leg.mode}</span>
                 </span>
-                <span class="leg__time">${fmtMinutes(leg.minutes)}</span>
+                <span class="leg__time">${fmtMinutes(legRoundTrip(leg))}</span>
               </li>`
           )
           .join("")}
       </ol>
-      <dl class="totals">
-        <div><dt>One-way</dt><dd>${fmtMinutes(oneWay)}</dd></div>
-        <div><dt>Round-trip</dt><dd>${fmtMinutes(roundTrip)}</dd></div>
+      <dl class="totals totals--single">
+        <div><dt>Round-trip / day</dt><dd>${fmtMinutes(roundTrip)}</dd></div>
       </dl>
     `;
     container.appendChild(card);
@@ -62,7 +61,7 @@ const renderProjections = (routes, workingDaysPerYear) => {
   tbody.innerHTML = "";
 
   routes.forEach((route) => {
-    const { roundTrip } = computeRouteTotals(route);
+    const roundTrip = computeRouteRoundTrip(route);
     const perDay   = roundTrip;
     const perWeek  = roundTrip * DEFAULTS.workingDaysPerWeek;
     const perMonth = roundTrip * DEFAULTS.workingDaysPerMonth;
@@ -84,9 +83,9 @@ const findFastestId = (routes) => {
   let bestId = null;
   let bestMins = Infinity;
   for (const r of routes) {
-    const { oneWay } = computeRouteTotals(r);
-    if (oneWay < bestMins) {
-      bestMins = oneWay;
+    const rt = computeRouteRoundTrip(r);
+    if (rt < bestMins) {
+      bestMins = rt;
       bestId = r.id;
     }
   }

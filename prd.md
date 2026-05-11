@@ -1,10 +1,10 @@
 # PRD — Commute Time Calculator
 
-> A simple, no-API tool that estimates how much time I will lose commuting from **2609 Fox Ridge Dr, Castro Valley, CA** to the Cursor office across three realistic route options, so I can pick the least-painful one and quantify the lifetime cost of the commute.
+> A simple, no-API tool that estimates how much time I will lose commuting from **2609 Fox Ridge Dr, Castro Valley, CA** to the Cursor office at **295 Bay St, San Francisco, CA** across three realistic route options, so I can pick the least-painful one and quantify the lifetime cost of the commute.
 
 ## 1. Overview
 
-I just started a new job at Cursor and will be commuting from **2609 Fox Ridge Dr, Castro Valley, California**. I want a lightweight, public, dependency-free tool that lets me compare three commute options head-to-head and projects the time "wasted" per day, week, month, and year. The MVP uses stubbed (hard-coded) timing data for each leg — no Google Maps, BART, or 511 API calls — so it can be opened by anyone with a browser and forked publicly without secrets.
+I just started a new job at Cursor and will be commuting from **2609 Fox Ridge Dr, Castro Valley, California** to the Cursor office at **295 Bay St, San Francisco**. I want a lightweight, public, dependency-free tool that lets me compare three commute options head-to-head and projects the time "wasted" per day, week, month, and year. The MVP uses stubbed (hard-coded) timing data for each leg — no Google Maps, BART, or 511 API calls — so it can be opened by anyone with a browser and forked publicly without secrets.
 
 ## 2. Problem statement
 
@@ -18,9 +18,10 @@ Moving to a new job means committing to a daily commute pattern, but the true co
 
 ### Goals
 
-- Compare **three** specific commute routes from 2609 Fox Ridge Dr, Castro Valley, CA to the Cursor office
-- Show **per-leg** and **total** one-way time for each route
+- Compare **three** specific commute routes from 2609 Fox Ridge Dr, Castro Valley, CA to 295 Bay St, San Francisco
+- Show **per-leg** round-trip time and **total round-trip** time for each route
 - Project **time wasted** per day, week, month, and year
+- Reflect typical **9-5 commute traffic** by stubbing AM (arrive ~9 AM) and PM (depart ~5 PM) minutes per leg
 - Run **fully client-side** with **no external API calls** and **no secrets**
 - Be **public** and forkable (MIT-licensed, no private data)
 
@@ -39,19 +40,19 @@ Primary user: me (and any new Cursor hire commuting from the East Bay who wants 
 
 | # | Route | Description |
 |---|-------|-------------|
-| 1 | Drive only | Drive door-to-door from 2609 Fox Ridge Dr, Castro Valley to the Cursor office. |
-| 2 | Drive + BART + Bus | Drive from 2609 Fox Ridge Dr to Bay Fair BART, take BART into the city, then a Muni bus to the Cursor office. |
-| 3 | Drive + BART + Bike | Drive from 2609 Fox Ridge Dr to Bay Fair BART, take BART into the city, then a Bay Wheels (city bike) to the Cursor office. |
+| 1 | Drive only | Door-to-door drive from 2609 Fox Ridge Dr to 295 Bay St. |
+| 2 | Drive + BART + Bus | Drive from 2609 Fox Ridge Dr to Bay Fair BART, take BART to Embarcadero, then a Muni bus to 295 Bay St. |
+| 3 | Drive + BART + Bike | Drive from 2609 Fox Ridge Dr to Bay Fair BART, take BART to Embarcadero, then a Bay Wheels bike to 295 Bay St. |
 
 ## 6. Functional requirements
 
 1. The app **must** display all three routes simultaneously in a side-by-side comparison.
-2. Each route **must** show its individual legs (drive, BART, bus, bike, walk) with stubbed minute estimates.
-3. The app **must** compute total **one-way** and **round-trip** times per route.
+2. Each route **must** show its individual legs (drive, BART, bus, bike) with a stubbed round-trip minute estimate per leg.
+3. The app **must** compute total **round-trip** time per route as the sum of each leg's AM + PM minutes.
 4. The user **must** be able to set the **number of working days per year** (default: 240).
 5. The app **must** project the round-trip time across day / week (5 days) / month (≈20 days) / year.
-6. The app **must** clearly mark the **fastest** route.
-7. All numbers **must** be derived from a single editable data file so updating estimates requires no UI changes.
+6. The app **must** clearly mark the **fastest** route by lowest round-trip total.
+7. All numbers **must** be derived from a single editable data file (`data.js`) so updating estimates requires no UI changes.
 
 ## 7. Non-functional requirements
 
@@ -63,23 +64,27 @@ Primary user: me (and any new Cursor hire commuting from the East Bay who wants 
 
 ## 8. Stubbed data assumptions (v1)
 
-These are rough, illustrative estimates baked into the app — not measured. They live in one file (`data.js`) so they're easy to tweak.
+Times reflect a typical **9-5 commute** (arrive ~9 AM, depart ~5 PM). They are stubs, not measurements, and live in `data.js` so they're easy to tweak. Asymmetric AM/PM matters because Bay Bridge eastbound at 5 PM is meaningfully worse than the morning inbound; BART and the short SF legs are roughly symmetric.
 
-| Route | Leg | Minutes (one-way) |
-|-------|-----|-------------------|
-| 1. Drive only | 2609 Fox Ridge Dr → Cursor office (driving, typical AM traffic) | 55 |
-| 2. Drive + BART + Bus | 2609 Fox Ridge Dr → Bay Fair BART (drive + park) | 12 |
-|   | Bay Fair → Embarcadero (BART, incl. wait) | 40 |
-|   | Embarcadero → Cursor office (Muni bus, incl. wait) | 15 |
-| 3. Drive + BART + Bike | 2609 Fox Ridge Dr → Bay Fair BART (drive + park) | 12 |
-|   | Bay Fair → Embarcadero (BART, incl. wait) | 40 |
-|   | Embarcadero → Cursor office (Bay Wheels bike) | 10 |
+| Route | Leg | AM (min) | PM (min) | Round-trip (min) |
+|-------|-----|---------:|---------:|-----------------:|
+| 1. Drive only | 2609 Fox Ridge Dr → 295 Bay St (driving) | 65 | 80 | **145** |
+| 2. Drive + BART + Bus | 2609 Fox Ridge Dr → Bay Fair BART (drive + park) | 12 | 12 | 24 |
+|   | Bay Fair → Embarcadero (BART, incl. wait) | 28 | 28 | 56 |
+|   | Embarcadero → 295 Bay St (Muni bus, incl. wait) | 8 | 10 | 18 |
+|   | **Route round-trip total** | | | **98** |
+| 3. Drive + BART + Bike | 2609 Fox Ridge Dr → Bay Fair BART (drive + park) | 12 | 12 | 24 |
+|   | Bay Fair → Embarcadero (BART, incl. wait) | 28 | 28 | 56 |
+|   | Embarcadero → 295 Bay St (Bay Wheels bike) | 5 | 5 | 10 |
+|   | **Route round-trip total** | | | **90** |
+
+> The Bay Fair → Embarcadero stub of 28 minutes (each direction) reflects a real-world BART trip planner result for that segment.
 
 ## 9. UX flow
 
 1. User opens `index.html` in a browser.
-2. Three route cards render side-by-side, each showing legs, one-way total, and round-trip total.
-3. The fastest route is visually highlighted.
+2. Three route cards render side-by-side, each showing legs (with round-trip per leg) and a single round-trip-per-day total.
+3. The fastest route (lowest round-trip total) is visually highlighted.
 4. A "Working days per year" input lets the user tune the projection.
 5. A summary table shows daily / weekly / monthly / yearly time cost per route.
 
@@ -87,12 +92,12 @@ These are rough, illustrative estimates baked into the app — not measured. The
 
 - I can answer "which commute is fastest?" in under 5 seconds of opening the page.
 - I can quote the **annual** cost of each route from a single glance.
-- Updating any leg's estimate takes editing exactly one constant in one file.
+- Updating any leg's AM or PM estimate takes editing exactly one constant in one file.
 
 ## 11. Risks & open questions
 
-- Stubbed times are guesses; real-world variance (traffic, BART delays) is not modeled.
-- Cursor office address is treated as a single fixed point; if the office moves, constants need updating.
+- Stubbed times are typical-traffic estimates, not live data; real-world variance (incidents, BART delays, weather) is not modeled.
+- Office address (295 Bay St) and home address (2609 Fox Ridge Dr) are treated as fixed points; if either moves, constants need updating.
 - v1 deliberately omits cost — may matter more than time for some decisions.
 
 ## 12. Out of scope for v1 (possible v2)
