@@ -1,10 +1,10 @@
 # PRD — Commute Time Calculator
 
-> A simple, no-API tool that estimates how much time I will lose commuting from Castro Valley, CA to the Cursor office across three realistic route options, so I can pick the least-painful one and quantify the lifetime cost of the commute.
+> A simple, no-API tool that estimates how much time I will lose commuting from **2609 Fox Ridge Dr, Castro Valley, CA** to the Cursor office across three realistic route options, so I can pick the least-painful one and quantify the lifetime cost of the commute.
 
 ## 1. Overview
 
-I just started a new job at Cursor and will be commuting from Castro Valley, California. I want a lightweight, public, dependency-free tool that lets me compare three commute options head-to-head and projects the time "wasted" per day, week, month, and year. The MVP uses stubbed (hard-coded) timing data for each leg — no Google Maps, BART, or 511 API calls — so it can be opened by anyone with a browser and forked publicly without secrets.
+I just started a new job at Cursor and will be commuting from **2609 Fox Ridge Dr, Castro Valley, California**. I want a lightweight, public, dependency-free tool that lets me compare three commute options head-to-head and projects the time "wasted" per day, week, month, and year. The MVP uses stubbed (hard-coded) timing data for each leg — no Google Maps, BART, or 511 API calls — so it can be opened by anyone with a browser and forked publicly without secrets.
 
 ## 2. Problem statement
 
@@ -39,9 +39,9 @@ Primary user: me (and any new Cursor hire commuting from the East Bay who wants 
 
 | # | Route | Description |
 |---|-------|-------------|
-| 1 | Drive only | Drive door-to-door from Castro Valley to the Cursor office. |
-| 2 | Drive + BART + Bus | Drive to Bay Fair BART, take BART into the city, then a Muni bus to the Cursor office. |
-| 3 | Drive + BART + Bike | Drive to Bay Fair BART, take BART into the city, then a Bay Wheels (city bike) to the Cursor office. |
+| 1 | Drive only | Drive door-to-door from 2609 Fox Ridge Dr, Castro Valley to the Cursor office. |
+| 2 | Drive + BART + Bus | Drive from 2609 Fox Ridge Dr to Bay Fair BART, take BART into the city, then a Muni bus to the Cursor office. |
+| 3 | Drive + BART + Bike | Drive from 2609 Fox Ridge Dr to Bay Fair BART, take BART into the city, then a Bay Wheels (city bike) to the Cursor office. |
 
 ## 6. Functional requirements
 
@@ -67,11 +67,11 @@ These are rough, illustrative estimates baked into the app — not measured. The
 
 | Route | Leg | Minutes (one-way) |
 |-------|-----|-------------------|
-| 1. Drive only | Castro Valley → Cursor office (driving, typical AM traffic) | 55 |
-| 2. Drive + BART + Bus | Castro Valley → Bay Fair BART (drive + park) | 12 |
+| 1. Drive only | 2609 Fox Ridge Dr → Cursor office (driving, typical AM traffic) | 55 |
+| 2. Drive + BART + Bus | 2609 Fox Ridge Dr → Bay Fair BART (drive + park) | 12 |
 |   | Bay Fair → Embarcadero (BART, incl. wait) | 40 |
 |   | Embarcadero → Cursor office (Muni bus, incl. wait) | 15 |
-| 3. Drive + BART + Bike | Castro Valley → Bay Fair BART (drive + park) | 12 |
+| 3. Drive + BART + Bike | 2609 Fox Ridge Dr → Bay Fair BART (drive + park) | 12 |
 |   | Bay Fair → Embarcadero (BART, incl. wait) | 40 |
 |   | Embarcadero → Cursor office (Bay Wheels bike) | 10 |
 

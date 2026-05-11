@@ -1,12 +1,14 @@
 # Commute Time Calculator
 
-A tiny, dependency-free web app that compares three commute routes from **Castro Valley, CA → the Cursor office** and projects how much time each one costs per day, week, month, and year.
+A tiny, dependency-free web app that compares three commute routes from **2609 Fox Ridge Dr, Castro Valley, CA → the Cursor office** and projects how much time each one costs per day, week, month, and year.
 
 All commute times are **stubbed constants** — the app makes **no external API calls** and contains **no secrets**, so it's safe to publish publicly.
 
 ## Routes compared
 
-1. **Drive only** — door-to-door from Castro Valley.
+All routes start at **2609 Fox Ridge Dr, Castro Valley, CA** and end at the Cursor SF office.
+
+1. **Drive only** — door-to-door drive.
 2. **Drive + BART + Bus** — drive to Bay Fair BART, BART into SF, Muni bus to the office.
 3. **Drive + BART + Bike** — drive to Bay Fair BART, BART into SF, Bay Wheels bike to the office.
 
