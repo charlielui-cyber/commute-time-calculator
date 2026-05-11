@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commute Time Calculator — Castro Valley → Cursor</title>
+  <meta name="description" content="Compare three commute routes from Castro Valley to the Cursor office and see how much time each one costs per day, week, month, and year." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>Commute Time Calculator</h1>
+      <p>Castro Valley, CA → Cursor office. Three routes, side by side. All times are stubbed estimates — no APIs are called.</p>
+    </header>
+
+    <section class="controls" aria-label="Settings">
+      <label for="working-days">Working days per year:</label>
+      <input id="working-days" type="number" min="1" max="366" step="1" />
+      <span class="hint">(default 240)</span>
+    </section>
+
+    <section id="routes" class="routes" aria-label="Route comparison"></section>
+
+    <section aria-labelledby="projections-title">
+      <h2 id="projections-title" class="section-title">Time cost projections (round-trip)</h2>
+      <div class="table-wrap">
+        <table id="projections">
+          <thead>
+            <tr>
+              <th scope="col">Route</th>
+              <th scope="col">Per day</th>
+              <th scope="col">Per week (5d)</th>
+              <th scope="col">Per month (~20d)</th>
+              <th scope="col">Per year</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      Stubbed v1 — edit <code>data.js</code> to tune any leg. MIT-licensed, no external APIs.
+    </footer>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
