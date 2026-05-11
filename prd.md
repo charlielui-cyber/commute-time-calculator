@@ -18,7 +18,7 @@ Moving to a new job means committing to a daily commute pattern, but the true co
 
 ### Goals
 
-- Compare **three** specific commute routes from Castro Valley, CA to the Cursor office
+- Compare **three** specific commute routes from 2609 Fox Ridge Dr, Castro Valley, CA to the Cursor office
 - Show **per-leg** and **total** one-way time for each route
 - Project **time wasted** per day, week, month, and year
 - Run **fully client-side** with **no external API calls** and **no secrets**
